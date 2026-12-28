@@ -115,7 +115,7 @@ button {
 }
 
 /* ------------------------------------------------------------------
-   Layout helpers
+   Helpers
    ------------------------------------------------------------------ */
 
 .wrap {
@@ -155,124 +155,13 @@ button {
   box-shadow: 0 0 16px rgba(116, 167, 255, 0.8);
 }
 
-.section-title {
-  font-family: var(--display);
-  font-size: clamp(30px, 4.6vw, 64px);
-  font-weight: 520;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-/* ------------------------------------------------------------------
-   Buttons
-   ------------------------------------------------------------------ */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 50px;
-  padding: 0 22px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 550;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 180ms var(--ease),
-    border-color 180ms var(--ease),
-    color 180ms var(--ease),
-    transform 180ms var(--ease);
-}
-
-.btn span {
-  display: inline-block;
-  transition: transform 220ms var(--ease);
-}
-
-.btn:hover span {
-  transform: translate(3px, -2px);
-}
-
-.btn-primary {
-  background: var(--ink);
-  color: var(--spot-ink);
-}
-
-.btn-primary:hover {
-  background: #ffffff;
-}
-
-.btn-ghost {
-  border-color: var(--line-strong);
-  color: var(--ink);
-  background: transparent;
-}
-
-.btn-ghost:hover {
-  border-color: var(--spot);
-  color: var(--spot);
-}
-
-.btn-spot {
-  background: var(--spot-strong);
-  color: #fff;
-  box-shadow: 0 10px 34px rgba(6, 105, 253, 0.3);
-}
-
-.btn-spot:hover {
-  background: #2a7fff;
-}
-
-.btn-light {
-  background: #fff;
-  color: #071a31;
-}
-
-.btn-light:hover {
-  background: #eaf4ff;
-}
-
-/* ------------------------------------------------------------------
-   Motion
-   ------------------------------------------------------------------ */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.js .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-}
-
-.js .reveal.is-in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .js .reveal,
-  .js .reveal.is-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   *,
   *::before,
