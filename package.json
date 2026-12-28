@@ -1,0 +1,25 @@
+{
+  "name": "showroom",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Шоурум интерактивного дизайна: редизайны hero-секций и продуктовых экранов",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 4321",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/inter-tight": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.1",
+    "astro": "^7.5.3",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,400 @@
+/* ============================================================================
+ * CAST AI — Faithful Local Design System & Native Hero Explainer Tokens
+ * Mirrors https://cast.ai/ (cx3-homepage v7.1.5) light architectural palette
+ * ============================================================================ */
+
+@font-face {
+  font-family: 'Soehne Breit';
+  src: url('https://cast.ai/wp-content/themes/cx/assets/fonts/soehne-breit/soehne-breit-400-normal.woff2') format('woff2');
+  font-weight: 100 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne Breit';
+  src: url('https://cast.ai/wp-content/themes/cx/assets/fonts/soehne-breit/soehne-breit-500-normal.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne';
+  src: url('https://cast.ai/wp-content/themes/cx/assets/fonts/soehne/soehne-400-normal.woff2') format('woff2');
+  font-weight: 100 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne';
+  src: url('https://cast.ai/wp-content/themes/cx/assets/fonts/soehne/soehne-500-normal.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne Mono';
+  src: url('https://cast.ai/wp-content/themes/cx/assets/fonts/soehne-mono/soehne-mono-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Cast AI brand & surface tokens */
+  --cast-ivory: #fbfcfe;
+  --cast-white: #ffffff;
+  --cast-navy: #071a31;
+  --cast-navy-soft: #102744;
+  --cast-ink: #071a31;
+  --cast-muted: #5f6d77;
+  --cast-slate: #40546a;
+  --cast-blue: #0669fd;
+  --cast-blue-600: #0560e6;
+  --cast-blue-700: #0a55c3;
+  --cast-blue-450: #247bfd;
+  --cast-blue-tint: #eef5ff;
+  --cast-paper: #f1f4f8;
+  --cast-paper-hover: #e7edf4;
+  --cast-cloud: #edf4fa;
+  --cast-stage-bg: #f6f8fc;
+  --cast-line: #dce4ed;
+  --cast-line-subtle: #e7edf4;
+
+  /* Original widget demo tokens */
+  --demo-blue: #d9eaff;
+  --demo-blue-line: #91b8e8;
+  --demo-success: #237559;
+  --demo-mint: #e2f2e9;
+  --demo-node-dot: #83b49d;
+  --demo-step-icon: #0759cb;
+
+  /* Native light-mode architectural explainer tokens */
+  --arch-emerald: #10b981;
+  --arch-emerald-deep: #0f766e;
+  --arch-emerald-soft: rgba(16, 185, 129, 0.1);
+  --arch-amber: #d97706;
+  --arch-amber-soft: rgba(245, 158, 11, 0.085);
+  --arch-coral: #e11d48;
+  --arch-coral-soft: rgba(225, 29, 72, 0.09);
+
+  /* Typography */
+  --font-display: 'Soehne Breit', 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Soehne', 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Soehne Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --cast-wrap: 1280px;
+  --cast-gutter: clamp(20px, 4vw, 56px);
+  --cast-header-h: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cast-ivory);
+  color: var(--cast-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cast-ivory);
+  color: var(--cast-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(6, 105, 253, 0.16);
+  color: var(--cast-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cast-blue);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars matching Cast AI ivory */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cast-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd8e5;
+  border-radius: 999px;
+  border: 2px solid var(--cast-ivory);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a9bad0;
+}
+
+.cast-wrap {
+  width: 100%;
+  max-width: calc(var(--cast-wrap) + var(--cast-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--cast-gutter);
+}
+
+/* ============================================================================
+ * Cast AI Buttons
+ * ============================================================================ */
+.cast-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
+  white-space: nowrap;
+}
+
+.cast-btn:active {
+  transform: translateY(0.5px);
+}
+
+.cast-btn--sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.cast-btn--secondary {
+  background: var(--cast-paper);
+  color: var(--cast-navy);
+}
+
+.cast-btn--secondary:hover {
+  background: var(--cast-paper-hover);
+}
+
+.cast-btn--navy {
+  background: var(--cast-navy);
+  color: #ffffff;
+}
+
+.cast-btn--navy:hover {
+  background: #102a4c;
+}
+
+.cast-btn--hero-cta {
+  height: 48px;
+  padding: 4px 4px 4px 20px;
+  gap: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--cast-blue);
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(6, 105, 253, 0.22);
+}
+
+.cast-btn--hero-cta:hover {
+  background: var(--cast-blue-600);
+  box-shadow: 0 8px 22px rgba(6, 105, 253, 0.28);
+}
+
+.cast-btn--hero-cta .cast-btn-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  background: var(--cast-blue-450);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.cast-btn--hero-cta:hover .cast-btn-arrow {
+  background: #3887fd;
+  transform: translateX(1px);
+}
+
+/* ============================================================================
+ * Cast AI Hero Atmospheric Backdrop (exact multi-layer gradient from live site)
+ * ============================================================================ */
+.cast-hero-section {
+  position: relative;
+  padding-top: 48px;
+  padding-bottom: 0;
+  background:
+    linear-gradient(rgba(251, 252, 254, 0.35), rgba(251, 252, 254, 0.35)),
+    linear-gradient(
+      180deg,
+      var(--cast-ivory) 0%,
+      var(--cast-ivory) 26%,
+      rgba(251, 252, 254, 0.97) 34%,
+      rgba(251, 252, 254, 0.9) 42%,
+      rgba(251, 252, 254, 0.72) 52%,
+      rgba(251, 252, 254, 0.32) 68%,
+      rgba(251, 252, 254, 0) 88%
+    ),
+    radial-gradient(
+      ellipse 62% 78% at 103% 105%,
+      #e8f8f6 9%,
+      rgba(220, 246, 238, 0.94) 25%,
+      rgba(182, 237, 217, 0.55) 49%,
+      rgba(182, 237, 217, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 51% 65% at 94% 68%,
+      #5bd9d2 7%,
+      rgba(91, 217, 210, 0.76) 35%,
+      rgba(91, 217, 210, 0) 76%
+    ),
+    #74a9f1;
+}
+
+.cast-hero-copy {
+  text-align: center;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.cast-g2-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(7, 26, 49, 0.08);
+  box-shadow: 0 1px 3px rgba(7, 26, 49, 0.04);
+  font-size: 13px;
+  margin-bottom: 24px;
+  color: var(--cast-ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cast-g2-pill:hover {
+  border-color: rgba(7, 26, 49, 0.16);
+  box-shadow: 0 3px 10px rgba(7, 26, 49, 0.06);
+}
+
+.cast-hero-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.55vw, 4.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  color: var(--cast-navy);
+  text-wrap: balance;
+}
+
+.cast-hero-sub {
+  margin: 18px auto 30px;
+  max-width: 680px;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--cast-muted);
+  font-weight: 400;
+}
+
+.cast-trial-steps {
+  list-style: none;
+  margin: 26px auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 18px;
+  font-size: 14px;
+  color: var(--cast-slate);
+}
+
+.cast-trial-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cast-trial-divider {
+  width: 24px;
+  height: 1px;
+  background: #8fa9c1;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .cast-trial-divider {
+    display: none;
+  }
+}
+
+/* ============================================================================
+ * Hero Widget Floating Stage Card
+ * ============================================================================ */
+.cast-hero-stage-shell {
+  margin-top: 42px;
+  background: #ffffff;
+  border-radius: 18px 18px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-bottom: none;
+  box-shadow: 0 18px 48px rgba(7, 26, 49, 0.12), 0 1px 0 rgba(7, 26, 49, 0.04);
+  overflow: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Logo marquee animation */
+@keyframes cast-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.cast-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  width: max-content;
+  animation: cast-marquee 36s linear infinite;
+}
+
+.cast-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-marquee-track {
+    animation: none;
+  }
+}
+
+/* Brand gradient banner */
+.cast-brand-gradient {
+  background:
+    radial-gradient(ellipse at 50% 104%, #82dce5 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 90%, #9293ec 0%, transparent 58%),
+    radial-gradient(ellipse at 0% 85%, #799df4 0%, transparent 55%),
+    #0759cb;
+}
