@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import { site, scenarios } from "../data/site";
 
+const base = import.meta.env.BASE_URL;
+
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Редизайн hero-секции")}`;
 
 const offers = [
@@ -62,7 +64,7 @@ const tickerItems = [
     />
     <meta name="author" content={site.author} />
     <meta name="theme-color" content="#090b0e" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
@@ -72,7 +74,7 @@ const tickerItems = [
 
     <header class="topbar">
       <div class="wrap topbar-inner">
-        <a class="brand" href="/" aria-label="showroom — на главную">
+        <a class="brand" href={base} aria-label="showroom — на главную">
           <span class="brand-dot" aria-hidden="true"></span>
           <span class="brand-name">jefo</span>
           <span class="brand-slash" aria-hidden="true">/</span>
@@ -126,9 +128,9 @@ const tickerItems = [
               <span class="stage-tag mono">экспонат 01</span>
             </div>
 
-            <a class="stage-media" href="/works/cast-ai-hero/" aria-label="Открыть живое демо Cast AI hero-виджета">
+            <a class="stage-media" href={`${base}works/cast-ai-hero/`} aria-label="Открыть живое демо Cast AI hero-виджета">
               <img
-                src="/shots/cast-ai-hero.png"
+                src={`${base}shots/cast-ai-hero.png`}
                 alt="Hero-секция Cast AI со шторкой «было / стало», сценариями и пошаговым разбором механики"
                 width="1440"
                 height="900"
@@ -200,12 +202,12 @@ const tickerItems = [
             {scenarios.map((item, idx) => (
               <a
                 class:list={["gallery-item", { "gallery-item--wide": idx === 0 }]}
-                href={`/works/cast-ai-hero/?scenario=${item.id}`}
+                href={`${base}works/cast-ai-hero/?scenario=${item.id}`}
                 aria-label={`Открыть сценарий ${item.label} в живом демо`}
               >
                 <span class="gallery-media">
                   <img
-                    src={`/shots/cast-ai-${item.id}.png`}
+                    src={`${base}shots/cast-ai-${item.id}.png`}
                     alt={`Сценарий ${item.label}: сравнение исходного виджета Cast AI и редизайна`}
                     width="1290"
                     height="560"
@@ -223,7 +225,7 @@ const tickerItems = [
           </div>
 
           <div class="exhibit-foot reveal">
-            <a class="btn btn-spot" href="/works/cast-ai-hero/">
+            <a class="btn btn-spot" href={`${base}works/cast-ai-hero/`}>
               Открыть живое демо <span aria-hidden="true">↗</span>
             </a>
             <p class="exhibit-note">
@@ -296,7 +298,7 @@ const tickerItems = [
       <div class="wrap footer-inner">
         <span class="mono">© {site.year} showroom · {site.author}</span>
         <nav class="footer-links mono" aria-label="Ссылки">
-          <a href="/works/cast-ai-hero/">Живой экспонат ↗</a>
+          <a href={`${base}works/cast-ai-hero/`}>Живой экспонат ↗</a>
           <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href={mailto}>Email ↗</a>
           <a href="#main">Наверх ↑</a>

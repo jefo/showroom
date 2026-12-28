@@ -1,13 +1,13 @@
 import { defineConfig } from "astro/config";
 import svelte from "@astrojs/svelte";
 
-// Отдельный домен шоурума. Пока домен не подключён — сайт живёт в корне.
-// Когда домен появится, укажите его в site:
-// site: "https://example.com",
+// Временный адрес на GitHub Pages: https://jefo.github.io/showroom/
+// Когда подключится отдельный домен — поменяйте site на него, а base на "/".
 export default defineConfig({
-  base: "/",
+  site: "https://jefo.github.io",
+  base: "/showroom/",
   trailingSlash: "always",
-  outDir: "./dist",
+  outDir: "./docs",
   integrations: [svelte()],
   devToolbar: { enabled: false },
   build: { format: "directory", inlineStylesheets: "never" },

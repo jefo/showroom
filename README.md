@@ -27,17 +27,13 @@ bun run build
 bun run preview
 ```
 
+Сборка кладётся в `docs/` и коммитится: GitHub Pages отдаёт её из ветки `main`, папка `/docs`.
+Пока домен не подключён, сайт живёт на `https://jefo.github.io/showroom/` (`base: "/showroom/"`).
+
 ## Домен
 
-Сайт собирается в корень (`base: "/"`). Когда появится домен, укажите его в `astro.config.mjs`:
-
-```js
-export default defineConfig({
-  site: "https://your-domain.ru",
-  base: "/",
-  // ...
-});
-```
+Когда подключится отдельный домен — поменяйте в `astro.config.mjs` `site` на него, а `base` на `"/"`,
+затем пересоберите `docs/` и подключите домен в настройках GitHub Pages.
 
 ## Структура
 
